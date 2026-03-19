@@ -34,12 +34,14 @@ export interface Usuario {
 }
 
 const TOKEN_KEY = 'jwt_token';
-const API_URL = 'http://localhost:1337';
+const API_URL = 'http://localhost:9000';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+
+  information = {};
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -114,4 +116,13 @@ export class AuthService {
     localStorage.removeItem(TOKEN_KEY);
     this.router.navigate(['/login']);
   }
+
+  accessAdminPanel() : Observable<Usuario[]>{
+    return this.http.get<Usuario[]>(`${API_URL}/auth/admin`);
+  }
+
+  deleteUser(id: string) : Observable<Usuario>{
+    return this.http.delete<Usuario>(`${API_URL}/usuarios/${id}`);
+  }
 }
+

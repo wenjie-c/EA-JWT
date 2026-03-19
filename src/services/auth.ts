@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import Usuario from '../models/Usuario';
+import Usuario, {IUsuarioModel} from '../models/Usuario';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/jwt';
 
 export const validateUserCredentials = async (email: string, password: string) => {
@@ -13,18 +13,20 @@ export const validateUserCredentials = async (email: string, password: string) =
     return usuario;
 };
 
-export const getTokens = (usuario: any) => {
+    export const getTokens = (usuario: IUsuarioModel) => {
     const accessToken = generateAccessToken(
         String(usuario._id),
         usuario.name,
         usuario.email,
-        usuario.organizacion as mongoose.Types.ObjectId
+        usuario.organizacion as mongoose.Types.ObjectId,
+        usuario.role
     );
     const refreshToken = generateRefreshToken(
         String(usuario._id),
         usuario.name,
         usuario.email,
-        usuario.organizacion as mongoose.Types.ObjectId
+        usuario.organizacion as mongoose.Types.ObjectId,
+        usuario.role
     );
 
     return { accessToken, refreshToken };

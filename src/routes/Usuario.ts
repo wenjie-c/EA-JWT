@@ -168,4 +168,44 @@ router.put('/:usuarioId',authenticateToken, ValidateJoi(Schemas.usuario.update),
  */
 router.delete('/:usuarioId',authenticateToken, controller.deleteUsuario);
 
+/**
+ * @openapi
+ * /usuarios/signIn:
+ *   post:
+ *     summary: Sign in
+ *     tags: [Usuarios]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 description: Your account's email.
+ *                 example: janedoe@gmail.com
+ *               password:
+ *                 type: string
+ *                 description: Your account's password
+ *                 example: Lorem Ipsum
+ *     responses:
+ *       200:
+ *         descripion: A successful response
+ *           content:
+ *             application/json:
+ *               schema:
+ *                 type: object
+ *                 properties:
+ *                   email:
+ *                     type: string
+ *                     example: janedoe@gmail.com
+ *                   password:
+ *                     type: string
+ *                     example: Lorem Ipsum
+ *        400:
+ *          description: Email or password ain't correct.   
+ */
+router.post('/signIn', ValidateJoi(Schemas.usuario.signIn), controller.signIn);
+
 export default router;

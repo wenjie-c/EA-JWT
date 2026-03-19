@@ -63,13 +63,23 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
 /**
  * POST /auth/logout
  */
-export const logout = async (req: Request, res: Response, next: NextFunction) => {
+export const logout = async (req: AuthRequest, res: Response, next: NextFunction) => {
+    
+    const incomingRefreshToken = req.cookies?.[config.cookies.refreshName] || req.body?.refreshToken;
+
+    let idUsuario : string = req.user?.id!;
     try {
         res.clearCookie(config.cookies.refreshName, {
             ...config.cookies.options
         });
+        
+        let user = await Usuario.findById(idUsuario);
+        /*
+        const { accessToken, refreshToken: newRefreshToken } = await authService.refreshUserSession(incomingRefreshToken);
+        authService.getTokens(user!); // regeneramos el token pero no lo devolvemos
+        */
 
-        return res.status(200).json({ message: 'Logout exitoso' });
+        return res.status(200).json({ message: 'Logout exitoso' , user});
     } catch (error) {
         return res.status(500).json({ error });
     }
@@ -89,3 +99,14 @@ export const getMe = async (req: AuthRequest, res: Response) => {
         return res.status(500).json({ error });
     }
 };
+
+/**Por ejemplo, nos devuelve la lista de usuarios como vista general. */
+export async function adminOnly(req: AuthRequest, res: Response){
+    try{
+        const usuarios =  await Usuario.find().populate('organizacion').select('-_v');
+        return res.status(200).json(usuarios);
+    }
+    catch(error){
+        return res.status(500).json({message: 'Something went wrong'});
+    }
+}

@@ -2,12 +2,17 @@ import { NextFunction, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import UsuarioService from '../services/Usuario';
 import { AuthRequest } from '../middleware/auth';
+import { JsonWebTokenError } from 'jsonwebtoken';
+import jwt, {SignOptions} from 'jsonwebtoken';
+import { config } from '../config/config';
+import Usuario from '../models/Usuario';
 
-const createUsuario = async (req: Request, res: Response, next: NextFunction) => {
+const createUsuario = async (req: Request, res: Response, next: NextFunction) => { // Es la funcion signup
    
     try {
         const savedUsuario = await UsuarioService.createUsuario(req.body);
-        return res.status(201).json(savedUsuario);
+        const token: string = jwt.sign({_id: savedUsuario._id}, config.jwt.accessSecret)
+        return res.status(201).json(savedUsuario).header('auth-toke',token);
     } catch (error: any) {
         if (error.code === 11000) {
             return res.status(409).json({ message: 'El email ya está registrado' });
@@ -69,4 +74,16 @@ const deleteUsuario = async (req: AuthRequest, res: Response, next: NextFunction
     }
 };
 
-export default { createUsuario, readUsuario, readAll, updateUsuario, deleteUsuario };
+export async function signIn(req: Request, res: Response, next: NextFunction) {
+
+    const email = req.body.email;
+    const user = await UsuarioService.getUserByEmail(email);
+    if(!user) return res.status(400).json("Email not found");
+    const isPasswordCorrect: boolean = await user.validatePassword(req.body.password);
+    if(!isPasswordCorrect) return res.status(400).json("Password ain't correct");
+
+    const token: string = jwt.sign({_id: user._id}, config.jwt.accessSecret, {expiresIn: 60*15}); // si utilizo config.jwt.expiresInAccess me da errores.
+    return res.status(200).header('auth-token',token).json(user);
+}
+
+export default { createUsuario, readUsuario, readAll, updateUsuario, deleteUsuario, signIn };

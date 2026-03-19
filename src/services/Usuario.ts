@@ -30,4 +30,8 @@ const deleteUsuario = async (usuarioId: string): Promise<IUsuarioModel | null> =
     return await Usuario.findByIdAndDelete(usuarioId);
 };
 
-export default { createUsuario, getUsuario, getAllUsuarios, updateUsuario, deleteUsuario };
+export async function getUserByEmail(theEmail: string) : Promise<IUsuarioModel | null>{ // buscar por email, necesario para el login
+    return await Usuario.findOne({email: theEmail});
+}
+
+export default { createUsuario, getUsuario, getAllUsuarios, updateUsuario, deleteUsuario,  getUserByEmail};

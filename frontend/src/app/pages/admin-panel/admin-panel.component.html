@@ -1,0 +1,10 @@
+
+<p>{{statusMessage()}}</p>
+<ul>
+    @for(usuario of users(); track usuario._id){
+        <span class="name">{{ usuario.name }}</span>
+        <span class="muted">{{ usuario.email }}</span>
+    }
+</ul>
+
+

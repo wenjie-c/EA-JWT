@@ -34,13 +34,19 @@ export const Schemas = {
                 .required(),
             name: Joi.string().required(),
             email: Joi.string().email().required(),
-            password: Joi.string().min(6).required()
+            password: Joi.string().min(6).required(),
+            role: Joi.string().valid('User','Admin') // https://stackoverflow.com/questions/50156176/how-to-use-enum-values-with-joi-string-validation
         }),
         update: Joi.object<IUsuario>({
             organizacion: Joi.string()
                 .regex(/^[0-9a-fA-F]{24}$/)
                 .required(),
             name: Joi.string().required(),
+            email: Joi.string().email().required(),
+            password: Joi.string().min(6).required(),
+            role: Joi.string().valid('User','Admin')
+        }),
+        signIn: Joi.object<IUsuario>({
             email: Joi.string().email().required(),
             password: Joi.string().min(6).required()
         })

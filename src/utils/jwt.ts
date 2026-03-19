@@ -1,10 +1,10 @@
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import { config } from "../config/config";
-import { IJwtPayload } from "../models/JwtPayload";
+import { IJwtPayload, Role } from "../models/JwtPayload";
 
-export const generateAccessToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string) => {
-    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion) };
+export const generateAccessToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string, theRole: string) => {
+    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion), role: theRole as Role };
     return jwt.sign(
         payload,
         config.jwt.accessSecret,
@@ -12,8 +12,8 @@ export const generateAccessToken = (userId: string, name: string, email: string,
     );
 };
 
-export const generateRefreshToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string) => {
-    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion) };
+export const generateRefreshToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string, theRole: string) => {
+    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion) , role: theRole as Role};
     return jwt.sign(
         payload,
         config.jwt.refreshSecret,

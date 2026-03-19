@@ -19,6 +19,10 @@
       Refrescar Token
     </button>
 
+    <button class="btn" (click)='goto("admin-panel");'>
+      Admin Panel
+    </button>
+
     <div *ngIf="errorUsuarios" class="alert" style="margin-top: 10px;">
       {{ errorUsuarios }}
     </div>

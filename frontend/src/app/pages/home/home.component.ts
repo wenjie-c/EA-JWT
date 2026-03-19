@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService, Usuario } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -15,7 +16,7 @@ export class HomeComponent implements OnInit {
   loadingUsuarios = false;
   errorUsuarios = '';
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit(): void {
     const token = this.authService.getToken() || '';
@@ -56,5 +57,9 @@ export class HomeComponent implements OnInit {
         this.errorUsuarios = err.error?.message || 'Error al refrescar el token';
       }
     });
+  }
+
+  goto(pageName:string){
+  this.router.navigate([`${pageName}`]);
   }
 }

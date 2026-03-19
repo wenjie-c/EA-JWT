@@ -1,8 +1,8 @@
 import express from 'express';
-import { login, logout, refreshToken, getMe } from '../controllers/auth';
+import { login, logout, refreshToken, getMe, adminOnly } from '../controllers/auth';
 import Joi from 'joi';
 import { ValidateJoi } from '../middleware/Joi';
-import { authenticateToken } from '../middleware/auth';
+import { authenticateToken, authenticateTokenAndRole } from '../middleware/auth';
 
 const router = express.Router();
 
@@ -64,10 +64,14 @@ router.post('/refresh', refreshToken);
  *   post:
  *     summary: Cierra sesión y revoca el refresh token
  *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Logout exitoso
  */
+router.post('/logout',authenticateToken, logout);
+
 /**
  * @openapi
  * /auth/me:
@@ -83,5 +87,21 @@ router.post('/refresh', refreshToken);
  *         description: No autorizado
  */
 router.get('/me', authenticateToken, getMe);
+
+/**
+ * @openapi
+ * /auth/admin:
+ *   get:
+ *     summary: Obtiene todos los perfiles
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Perfil del usuario obtenido con éxito
+ *       401:
+ *         description: No autorizado
+ */
+router.get('/admin', authenticateToken,authenticateTokenAndRole, adminOnly);
 
 export default router;
