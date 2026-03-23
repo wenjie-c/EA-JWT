@@ -7,6 +7,9 @@
 - [Video conceptual](https://www.youtube.com/watch?v=fyTxwIa-1U0)
 - [Video de implementacion](https://www.youtube.com/watch?v=qVUr4YC6ZXA)
 
+## IA Generativa
+ChatGPT solamente para formatear correctamente el comentario de la las rutas `usuarios/signIn`, `auth/admin` y todos los demas para que no se queje.
+
 ## Respuestas
 1. Què passaria si un usuari canvia el seu rol a "admin" manualment dins del token al navegador? El servidor ho detectaria?
 Els tokens estan firmats amb una clau privada que solament la té el servidor. Si alteras aquest token doncs llavors no pasaria del `jwt.verify()`.
